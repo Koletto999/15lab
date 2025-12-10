@@ -1,0 +1,35 @@
+name: C++ CI
+
+# Пайплайн қашан жұмыс істейді?
+on:
+  push:       # Кодты push жасағанда
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+# Негізгі жұмыс бөлімі
+jobs:
+  build:
+
+    runs-on: ubuntu-latest   # GitHub виртуалды Linux сервері
+
+    steps:
+    - name: Репозиторийді жүктеу
+      uses: actions/checkout@v3
+
+    - name: C++ компиляторын орнату
+      run: sudo apt-get install g++ -y
+
+    - name: Кодты компиляциялау
+      run: g++ main.cpp -o app
+
+    - name: Тест орындау
+      run: |
+        output=$(./app)
+        echo "Program output: $output"
+        if [[ "$output" == *"Hello DevOps"* ]]; then
+          echo "Тест өтті!"
+        else
+          echo "Тест сәтсіз!"
+          exit 1
+        fi
